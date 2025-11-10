@@ -73,6 +73,23 @@ router.get('/',
   }
 );
 
+// Search by title/description
+router.get('/search',
+  query('q').isString().notEmpty(),
+  async (req, res, next) => {
+    try {
+      const q = req.query.q;
+      const items = await Task.find({
+        userId: req.user.id,
+        $text: { $search: q }
+      }, { score: { $meta: "textScore" } }).sort({ score: { $meta: "textScore" } });
+      res.json(items);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 // Get by id
 router.get('/:taskId',
   param('taskId').isMongoId(),
@@ -177,21 +194,6 @@ router.get('/category/:category',
   }
 );
 
-// Search by title/description
-router.get('/search',
-  query('q').isString().notEmpty(),
-  async (req, res, next) => {
-    try {
-      const q = req.query.q;
-      const items = await Task.find({
-        userId: req.user.id,
-        $text: { $search: q }
-      }, { score: { $meta: "textScore" } }).sort({ score: { $meta: "textScore" } });
-      res.json(items);
-    } catch (err) {
-      next(err);
-    }
-  }
-);
+
 
 export default router;
