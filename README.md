@@ -21,13 +21,7 @@ A minimal backend that satisfies the assessment requirements.
    ```bash
    npm install
    ```
-3. Copy `.env.example` to `.env` and fill values:
-   ```env
-   PORT=4000
-   MONGODB_URI=mongodb://localhost:27017/todo_app
-   JWT_SECRET=supersecret_change_me
-   JWT_EXPIRES_IN=7d
-   ```
+3. Configure the Environment variables
 4. Start the server:
    ```bash
    npm run dev
